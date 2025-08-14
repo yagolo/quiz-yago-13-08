@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação de Educação Financeira</title>
+    <style>
+        /* Estilização geral da página */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        #student-info {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #pergunta {
+            font-size: 1.2em;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+
+        .alternativa {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .alternativa:hover {
+            background-color: #dfe6e9;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #resultado {
+            text-align: center;
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="student-info">
+            Aluno: yago.r.lopes | Número de Chamada: 35
+        </div>
+        <h1>Avaliação de Educação Financeira</h1>
+        <div id="pergunta"></div>
+        <div id="alternativas"></div>
+        <button onclick="enviarAvaliacao()">Enviar</button>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        // Array de perguntas com alternativas sobre educação financeira
+        const perguntas = [
+            {
+                enunciado: "O que é um orçamento pessoal?",
+                alternativas: [
+                    { texto: "Um empréstimo para despesas pessoais", correta: false },
+                    { texto: "Um plano para gerenciar receitas e despesas", correta: true },
+                    { texto: "Um investimento em ações", correta: false },
+                    { texto: "Um cartão de crédito sem limites", correta: false }
+                ]
+            },
+            {
+                enunciado: "Qual é a melhor forma de evitar dívidas desnecessárias?",
+                alternativas: [
+                    { texto: "Gastar todo o salário imediatamente", correta: false },
+                    { texto: "Planejar gastos e poupar regularmente", correta: true },
+                    { texto: "Fazer empréstimos mensalmente", correta: false },
+                    { texto: "Ignorar as faturas do cartão", correta: false }
+                ]
+            },
+            {
+                enunciado: "O que significa a taxa de juros em um investimento?",
+                alternativas: [
+                    { texto: "O valor total investido", correta: false },
+                    { texto: "A porcentagem de retorno sobre o valor investido", correta: true },
+                    { texto: "O imposto pago ao governo", correta: false },
+                    { texto: "O custo de manutenção da conta", correta: false }
+                ]
+            },
+            {
+                enunciado: "Qual é o objetivo principal de uma reserva de emergência?",
+                alternativas: [
+                    { texto: "Financiar viagens de férias", correta: false },
+                    { texto: "Cobrir despesas inesperadas, como emergências médicas", correta: true },
+                    { texto: "Comprar bens de consumo", correta: false },
+                    { texto: "Investir em ações de alto risco", correta: false }
+                ]
+            },
+            {
+                enunciado: "O que é diversificação em investimentos?",
+                alternativas: [
+                    { texto: "Colocar todo o dinheiro em uma única aplicação", correta: false },
+                    { texto: "Distribuir investimentos em diferentes tipos de ativos", correta: true },
+                    { texto: "Vender todos os investimentos ao mesmo tempo", correta: false },
+                    { texto: "Aumentar o valor investido em um único ativo", correta: false }
+                ]
+            }
+        ];
+
+        let perguntaAtual = 0;
+        let pontuacao = 0;
+
+        // Função para exibir a pergunta atual
+        function mostraPergunta() {
+            const perguntaElement = document.getElementById("pergunta");
+            perguntaElement.innerHTML = perguntas[perguntaAtual].enunciado;
+        }
+
+        // Função para exibir as alternativas como radio buttons
+        function mostraAlternativas() {
+            const alternativasElement = document.getElementById("alternativas");
+            alternativasElement.innerHTML = "";
+            perguntas[perguntaAtual].alternativas.forEach((alt, index) => {
+                const div = document.createElement("div");
+                div.className = "alternativa";
+                div.innerHTML = `
+                    <input type="radio" name="alternativa" id="alt${index}" value="${index}">
+                    <label for="alt${index}">${alt.texto}</label>
+                `;
+                alternativasElement.appendChild(div);
+            });
+        }
+
+        // Função para verificar a resposta e avançar
+        function enviarAvaliacao() {
+            const selecionada = document.querySelector('input[name="alternativa"]:checked');
+            if (!selecionada) {
+                alert("Por favor, selecione uma alternativa!");
+                return;
+            }
+
+            const indiceSelecionado = parseInt(selecionada.value);
+            if (perguntas[perguntaAtual].alternativas[indiceSelecionado].correta) {
+                pontuacao++;
+            }
+
+            perguntaAtual++;
+            if (perguntaAtual < perguntas.length) {
+                mostraPergunta();
+                mostraAlternativas();
+            } else {
+                const resultadoElement = document.getElementById("resultado");
+                resultadoElement.innerHTML = `
+                    Parabéns, yago.r.lopes! Você completou a avaliação de educação financeira.<br>
+                    Sua pontuação: ${pontuacao} de ${perguntas.length} (${(pontuacao / perguntas.length * 100).toFixed(2)}%).
+                `;
+                document.querySelector("button").style.display = "none";
+            }
+        }
+
+        // Inicializa a primeira pergunta
+        mostraPergunta();
+        mostraAlternativas();
+    </script>
+</body>
+</html>
